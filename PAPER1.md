@@ -103,7 +103,7 @@ Family sizes: L2 S2 R2 V3 C4 T2 K2 I3 (20 ambiguity codes) + U4 = 24. Source of 
 
 ### Key Observations
 
-1. **Conservative baseline:** The SignalAnnotator flags nearly all questions as ambiguous (recall = 1.0 for ambiguous), but has many false positives (19 FP on 18 unambiguous questions).
+1. **Conservative baseline:** The SignalAnnotator flags nearly all questions as ambiguous (recall = 1.0 for ambiguous), but has many false positives (19 FP on the 20 span-free questions).
 
 2. **Granularity mismatch:** The baseline produces single-token evidence spans (e.g., "all") while Human Gold uses multi-word phrases (e.g., "all such courses"). IoU between these is always below 0.5, yielding zero span-level TP.
 

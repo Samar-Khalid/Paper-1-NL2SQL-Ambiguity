@@ -20,6 +20,12 @@ All notable changes to Paper 1: NL2SQL Ambiguity Detection are documented here.
   blocks now that `eaa.metadata` resolves as first-party. `ruff check src/ tests/`
   and `mypy src/` (120 files) are clean. The metadata evaluation leg remains N/A
   (no enrichment source exists for the evaluated data); no evaluation output changed.
+- `PAPER1.md` "Key Observations" #1: false-positive denominator corrected from
+  "19 FP on 18 unambiguous questions" to "19 FP on the 20 span-free questions"
+  (the non-ambiguous gold pool is 18 unambiguous + 2 unanswerable items; the frozen
+  metrics record FP=19 with strata 25/18/2, and the manuscript abstract and
+  discussion already used the correct 20-question denominator).
+  Documentation-only change: no label, lock, metric, or evaluation output changed.
 
 ### Changed
 - Taxonomy documentation synchronized to the canonical 24-code implementation
