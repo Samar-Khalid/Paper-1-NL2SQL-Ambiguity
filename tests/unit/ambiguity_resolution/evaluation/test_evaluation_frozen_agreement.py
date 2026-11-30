@@ -30,7 +30,7 @@ CONFIG_PATH = str(_REPO_ROOT / "configs" / "experiments" / "phase1_beaver_eval.y
 #: overridable for machines keeping it elsewhere.
 BEAVER_DATA_ROOT = Path(
     os.environ.get(
-        "EAA_TEST_BEAVER_ROOT",
+        "PAPER1_TEST_BEAVER_ROOT",
         str(_REPO_ROOT.parent / "Enterprise-AI-Analyst-Framework" / "data" / "raw" / "beaver"),
     )
 )

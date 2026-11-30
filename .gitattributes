@@ -1,0 +1,6 @@
+# Frozen research data: SHA-256 freeze digests are computed over the exact
+# bytes. Never convert line endings on checkout (Git for Windows defaults to
+# core.autocrlf=true, which would break every freeze check).
+data/annotations/** -text
+experiments/runs/surface_b_detector_eval/** -text
+experiments/runs/surface_b_human_gold_eval/** -text

@@ -32,6 +32,13 @@ All notable changes to Paper 1: NL2SQL Ambiguity Detection are documented here.
   `--verify-against` for the pilot could not run from a clean checkout. Metric files are
   byte-identical to the framework repository's copy; `run.json` differs only in using
   repository-relative paths instead of absolute local paths.
+- `.gitattributes` keeps the frozen annotation and run files byte-exact (`-text`). With Git
+  for Windows defaults (`core.autocrlf=true`) a fresh clone converted them to CRLF, every
+  SHA-256 freeze check failed, and 13 tests failed from a clean checkout. Stored bytes are
+  unchanged.
+- The integration tests' BEAVER override is now `PAPER1_TEST_BEAVER_ROOT`; the earlier
+  `EAA_TEST_BEAVER_ROOT` was read by the configuration loader as an `EAA_*` setting and
+  failed config validation.
 - README documents a dedicated virtual environment (the `eaa` package name is shared with the
   Enterprise AI Analyst Framework, which can shadow this tree) and the commands that
   re-execute both frozen runs.
