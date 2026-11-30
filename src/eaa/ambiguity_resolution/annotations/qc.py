@@ -89,8 +89,9 @@ def validate_batch(
     *,
     batch_target: int = BATCH1_TARGET,
     stratum_targets: Mapping[str, int] = STRATUM_TARGETS,
-    max_spans_per_family: int = MAX_SPANS_PER_FAMILY,
+    max_spans_per_family: int | None = MAX_SPANS_PER_FAMILY,
     required_families: Sequence[str] | None = None,
+    allow_unanswerable: bool = False,
 ) -> list[str]:
     """Apply the docs/19 §9 acceptance criteria; return violations (empty = valid).
 
@@ -108,6 +109,13 @@ def validate_batch(
     span cap counts only persistent-stratum spans: deferred metadata-closable
     spans are candidates, not resolved reasoning spans, so they must not push a
     family over the allocation cap.
+
+    ``max_spans_per_family=None`` disables the cap check, and
+    ``allow_unanswerable=True`` accepts unanswerable records. Both exist for
+    evaluating an *already-frozen* reference set whose own design differs from
+    the batch-1 construction design (e.g. the 45-question human-gold set with
+    its two unanswerable items); the defaults keep the batch-1 acceptance
+    contract unchanged for construction and for the AI pilot.
     """
     problems: list[str] = []
     if len(dataset.records) != batch_target:
@@ -148,7 +156,7 @@ def validate_batch(
                 problems.append(
                     f"{record.question.question_id}: the two SQL readings are identical"
                 )
-        if _stratum(record) == "unanswerable":
+        if not allow_unanswerable and _stratum(record) == "unanswerable":
             problems.append(
                 f"{record.question.question_id}: unanswerable records are outside "
                 f"the batch-1 design (15/30/15 strata)"
@@ -175,11 +183,12 @@ def validate_batch(
             f"persistent-ambiguity stratum misses families: {sorted(missing)}"
         )
 
-    for family, count in sorted(family_counts.items()):
-        if count > max_spans_per_family:
-            problems.append(
-                f"family {family!r} has {count} spans > cap {max_spans_per_family}"
-            )
+    if max_spans_per_family is not None:
+        for family, count in sorted(family_counts.items()):
+            if count > max_spans_per_family:
+                problems.append(
+                    f"family {family!r} has {count} spans > cap {max_spans_per_family}"
+                )
     return problems
 
 

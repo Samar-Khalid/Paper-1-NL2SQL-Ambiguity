@@ -1,0 +1,31 @@
+{
+  "config": "configs/experiments/phase1_beaver_eval.yaml",
+  "created_at": "2026-08-08T16:47:33.938008+00:00",
+  "database_id": "dw",
+  "evaluation_mode": "AI_GOLD_PILOT",
+  "gold": {
+    "batch_root": "data/annotations/surface_b/batch-1",
+    "frozen_sha256": "e215880a439656dfce29d0d9e4f466193fb78f60bf3b894aef9734bc0d469db7",
+    "source": "ai_generated"
+  },
+  "legs": [
+    "baseline",
+    "combined"
+  ],
+  "legs_detail": {
+    "baseline": {
+      "detector": "baseline",
+      "note": null,
+      "num_failed": 0,
+      "num_questions": 60
+    },
+    "combined": {
+      "detector": "combined",
+      "note": "merge of the enabled legs; conflicts are reported, never silently resolved",
+      "num_failed": 0,
+      "num_questions": 60
+    }
+  },
+  "run_tag": "surface-b-detector-eval",
+  "statement": "internal-consistency evaluation against the frozen AI-generated annotation batch; NOT a benchmark-accuracy measurement and NOT independent human-gold validation (docs/15 \u00a77)"
+}

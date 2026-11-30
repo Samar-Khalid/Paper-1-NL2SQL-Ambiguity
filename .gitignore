@@ -88,9 +88,11 @@ data/
 # ============================================================
 # Experiments: RECORDS are committed, RUN ARTIFACTS are not.
 # ============================================================
-experiments/runs/
+experiments/runs/*
 !experiments/runs/surface_b_human_gold_eval/
 !experiments/runs/surface_b_human_gold_eval/**
+!experiments/runs/surface_b_detector_eval/
+!experiments/runs/surface_b_detector_eval/**
 experiments/*/runs/
 experiments/sweeps/
 experiments/compare/

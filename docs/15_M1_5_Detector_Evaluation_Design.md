@@ -309,3 +309,40 @@ module that produced it. The result is a methodology that any enterprise
 text-to-SQL system can be scored against: *when is enterprise ambiguity
 detectable, when does metadata close it, and does closing it change what the
 system answers.*
+
+## 10. Entry-Point Decision: Explicit Evaluation Modes (Paper 1 Repair, 2026-10)
+
+The historical evaluation entry point was ambiguous: one hard-coded run tag served
+both the AI-generated pilot batch (batch-1, n=60) and the human-gold validation set
+(n=45), and the driver rejected the human-gold set by construction. The repaired
+driver (`src/eaa/experiments/surface_b_detector_evaluation.py`) replaces the implicit
+single batch with an explicit **mode registry**; this is a methodology decision and is
+recorded here per AGENTS rule 4:
+
+1. **`ai-gold-pilot`** reproduces the frozen pilot: gold = AI-annotated batch-1,
+   validity = the batch-1 design (n=60, 15/30/15 strata, six required families,
+   eight spans per family cap, no unanswerable records). Any deviation is fatal.
+   Results carry the historical pilot statement: the pilot is an internal-consistency
+   check, **not** independent human-gold validation and not a benchmark-accuracy
+   measurement.
+2. **`human-gold`** evaluates the frozen 45-question set against **its own recorded
+   lock design** (size and strata from `human-gold.v1.lock`, annotator `samar`,
+   unanswerable records allowed, no family cap, no family requirement). The
+   batch-1 design complaints (nine recorded problems, e.g. 45 != 60) are captured
+   informationally as `design_deltas_vs_batch1` and are never fatal: they describe
+   the set's construction, not an error. Runs are stamped as a *reconstruction*
+   — the historical generator was never committed, and a fresh run is never
+   presented as the original execution.
+3. **Provenance gates are mode-independent**: the freeze digest recorded in the lock
+   is recomputed before any label is read; a lock whose `human_gold` flag contradicts
+   the selected mode is refused; lock-declared size/strata that contradict the loaded
+   labels are fatal. Output isolation is enforced (frozen run directories, the
+   annotation tree, and non-empty directories are refused; fresh runs use unique
+   timestamped recheck directories).
+4. **Verification is distinct from execution**: `--verify-against <frozen run>`
+   deep-compares freshly computed metrics with the historical files leaf-by-leaf and
+   reports every difference. Both modes were re-executed on 2026-10-23 against the
+   frozen runs with **0 differing leaves**; the only label-level adjustment was the
+   human-gold baseline detector name (`signal-annotator-v1`, matching the frozen
+   file; the pilot keeps `baseline`). Metric verification is not a bit-for-bit
+   replay of the uncommitted historical driver.
