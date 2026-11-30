@@ -56,6 +56,33 @@ make lint        # or: ruff check src/
 make typecheck   # or: mypy src/
 ```
 
+Use a dedicated virtual environment. This package is named `eaa`, like the
+Enterprise AI Analyst Framework; if both are installed in one environment, the
+other one can shadow this source tree and the tests fail at collection.
+
+### Reproduce the Reported Runs
+
+The evaluation driver takes an explicit mode, which fixes the gold source,
+lock file and provenance stamps. Fresh runs go to a new directory under
+`experiments/runs/recheck/`; the frozen run directories are never overwritten.
+
+```bash
+# Machine-generated pilot (60 questions), baseline leg; needs a local BEAVER copy
+python -m eaa.experiments.surface_b_detector_evaluation \
+  --mode ai-gold-pilot --legs baseline --data-root <path-to-beaver> \
+  --verify-against experiments/runs/surface_b_detector_eval
+
+# Human-gold validation run (45 questions); needs a local BEAVER copy
+python -m eaa.experiments.surface_b_detector_evaluation \
+  --mode human-gold --data-root <path-to-beaver> \
+  --verify-against experiments/runs/surface_b_human_gold_eval
+```
+
+`--verify-against` compares every computed metric with the frozen run and
+exits with code 2 if any value differs. The human-gold run is stamped as a
+reconstruction: the driver version that produced the original run was never
+committed.
+
 ## Architecture
 
 ```
